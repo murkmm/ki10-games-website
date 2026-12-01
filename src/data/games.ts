@@ -177,11 +177,12 @@ export const games: Game[] = [
       'Boop n Burn drops a lobby of up to sixteen players into an arena with one rule: don’t touch the lava. Shove, bump and boop everyone else in, survive the round, then do it all again. Usually it’s first to three wins.',
     body: [
       'In Boop n Burn there’s no health bar — just one well-timed shove into the lava and you’re out for the round. Rounds are short, snappy and loud, built for proper party-game chaos with friends.',
-      'Shoving uses stamina, so you can’t just mash the button without thinking. You can jump into free-for-all or squad up in team modes, earn XP from matches, and unlock new gear like staffs and sonic booms to knock players further. Right now there are five arenas to fight over: a sunset shipping yard, a warehouse, a neon arcade, a ruined temple and a desert coliseum.',
+      'Shoving uses stamina, so you can’t just mash the button without thinking. You can jump into free-for-all or squad up in team modes, earn XP from matches, and unlock new gear like staffs and sonic booms to knock players further. There are seven arenas to fight over, from a shipping yard with a crane moving the stacks and a cargo plane that’s going down, to an air hockey table and a pirate fleet on waves of lava.',
     ],
     engine: 'Godot',
     platforms: ['PC', 'Nintendo Switch', 'Xbox Series X|S'],
-    releaseLine: 'Demo planned for Steam Next Fest, February 2027',
+    releaseLine: 'Free demo January 2027 · Steam Next Fest June 2027',
+    steamUrl: 'https://store.steampowered.com/app/2988610/',
     features: [
       {
         title: 'Up to sixteen in, one out',
@@ -207,13 +208,13 @@ export const games: Game[] = [
         icon: 'tabler:trophy',
       },
       {
-        title: 'Five arenas to fight over',
+        title: 'Seven arenas to fight over',
         description:
-          'Fight across a shipping yard, warehouse, arcade, ruined temple and desert coliseum — each with its own layout and hazards.',
+          'The Yard, Free Fall, Puck Off, Dark Shoves, Tipping Point, Chain Reaction and Broadside, each with its own twist on top of the lava.',
         icon: 'tabler:map-2',
       },
     ],
-    links: [{ label: 'Get demo updates', href: '/contact#newsletter', icon: 'tabler:mail', isPrimary: true }],
+    links: [{ label: 'Get demo updates', href: '/contact#newsletter', icon: 'tabler:mail', isPrimary: false }],
     gradient: 'from-orange-500 via-red-600 to-rose-700',
     accentLight: '#c84210',
     accentDark: '#ff7a3d',

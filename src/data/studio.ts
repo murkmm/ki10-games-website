@@ -24,7 +24,7 @@ export const studio = {
   steamGroupUrl: 'https://steamcommunity.com/groups/Ki10Games',
   currentlyWorkingOn: {
     label: 'In the workshop right now',
-    text: 'Main focus right now is Save File 0 for the Game Boy Color, alongside getting Boop n Burn ready for Steam Next Fest in February.',
+    text: 'Main focus right now is Save File 0 for the Game Boy Color, alongside getting Boop n Burn’s free demo ready for January.',
     updated: 'November 2026',
   },
   socialLinks: [

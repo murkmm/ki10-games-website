@@ -62,13 +62,18 @@ const heroSlides: HeroSlide[] = [
   {
     slug: bnb.slug,
     title: bnb.title,
-    eyebrow: '16-Player Party Brawler · Steam Next Fest Feb 2027',
+    eyebrow: '16-Player Party Brawler · Wishlist on Steam',
     tagline: bnb.tagline,
     accent: '#ff7a3d',
     video: '/videos/bnb-hero.mp4',
     poster: bnbShipyard.src,
-    primaryCta: { label: 'Explore Boop n Burn', href: `/projects/${bnb.slug}`, icon: 'tabler:arrow-right' },
-    secondaryCta: { label: 'Get demo updates', href: '/contact#newsletter', icon: 'tabler:mail' },
+    primaryCta: {
+      label: 'Wishlist on Steam',
+      href: 'https://store.steampowered.com/app/2988610/',
+      external: true,
+      icon: 'tabler:brand-steam',
+    },
+    secondaryCta: { label: 'Explore Boop n Burn', href: `/projects/${bnb.slug}`, icon: 'tabler:arrow-right' },
   },
   {
     slug: obj.slug,
@@ -475,7 +480,7 @@ const metadata = {
         ></div>
         <div class="relative z-10 p-6 sm:p-7">
           <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider">
-            <span class="text-[#ff9c66]">Demo Feb 2027</span>
+            <span class="text-[#ff9c66]">Demo Jan 2027</span>
             <span class="text-white/40">·</span>
             <span class="text-white/75">{bnb.genre}</span>
           </div>
