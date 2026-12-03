@@ -41,8 +41,11 @@ const { language, textDirection } = I18N;
   </head>
 
   <body class="antialiased text-default bg-page tracking-tight">
+    {/* Stops Cloudflare's email obfuscation, which breaks mailto links after ClientRouter page swaps */}
+    <Fragment set:html="<!--email_off-->" />
     <slot />
 
     <BasicScripts />
+    <Fragment set:html="<!--email_on-->" />
   </body>
 </html>
