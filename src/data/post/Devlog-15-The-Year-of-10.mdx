@@ -1,0 +1,154 @@
+---
+publishDate: 2026-12-18T23:00:00Z
+author: Mark
+title: 'Devlog #15: 2026, The Year of 10'
+excerpt: "A studio named after selling 10 copies just hit 10 wishlists, and then I got a job at 10:10 Games. Here's my look back on a very busy 2026."
+image: '../../assets/images/devlog15-year-of-10.webp'
+cardImage: '../../assets/images/devlog15-year-of-10.webp'
+category: Devlog
+draft: false
+tags:
+  - devlog
+  - behind the scenes
+  - Boop n Burn
+  - Save File 0
+  - year in review
+metadata:
+  canonical: https://ki10games.com/devlog-15-the-year-of-10
+---
+
+import { Image } from 'astro:assets';
+
+import tenWishlists from '../../assets/images/bnb-10-wishlists.webp';
+import skillcheckHero from '../../assets/images/skillcheck-hero.webp';
+import objHero from '../../assets/images/obj-hero.webp';
+import shortsRow from '../../assets/images/bnb-shorts-row.webp';
+import sf0Hero from '../../assets/images/sf0-hero.png';
+
+export const steamLink = 'https://store.steampowered.com/app/2988610/';
+
+When Scott and I set up Ki10 Games, the name was a joke. Ki10 = "sell 10 copies". That was the dream. Keep expectations low and you can't be disappointed.
+
+Well, this month Boop n Burn hit **10 wishlists** on Steam. The prophecy is fulfilled.
+
+<figure class="flex flex-col items-center">
+  <Image src={tenWishlists} alt="The Steamworks dashboard for Boop n Burn showing 10 wishlists." class="max-w-full rounded-md" />
+  <figcaption class="mt-2 text-center text-sm italic text-gray-500 dark:text-gray-400">
+    Ten. Exactly as foretold.
+  </figcaption>
+</figure>
+
+I'm not saying it's fate, but a week later I started a new job at a studio called **10:10 Games**. Make of that what you will.
+
+It's been a busy year, so here's a quick look back.
+
+### **Two Games Out the Door**
+
+This year I released **[Skillcheck](https://skillcheckgame.com/)**, a daily Wordle-style quiz for people who know way too much about video games, and **[The One Bullet Job](https://play.google.com/store/apps/details?id=com.ki10games.onebulletjob)**, a heist puzzle game where you usually only have one bullet left and have to make it count. Neither set the charts on fire, but I loved making both of them, and finishing a game is the hardest part.
+
+<figure class="flex flex-col items-center">
+  <div class="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
+    <Image src={skillcheckHero} alt="Skillcheck, the daily video game trivia quiz." class="w-full rounded-md" />
+    <Image src={objHero} alt="The One Bullet Job, a heist puzzle game." class="w-full rounded-md" />
+  </div>
+  <figcaption class="mt-2 text-center text-sm italic text-gray-500 dark:text-gray-400">
+    Skillcheck and The One Bullet Job. Both still free, both still there, both still lovely.
+  </figcaption>
+</figure>
+
+### **Boop n Burn**
+
+Boop n Burn is a party game where you shove your mates into rising lava and try to be the last one standing. It's been my main focus for most of the year. The Steam page went live on 1 December with a trailer and proper store art (there's loads more on that in [the last devlog](/devlog-14-boop-n-burn-is-on-steam)), and it's been accepted into Journiarc, with a few more festivals in the pipeline.
+
+<figure class="flex flex-col items-center">
+  <video
+    class="w-full rounded-md"
+    autoplay
+    loop
+    muted
+    playsinline
+    preload="metadata"
+    aria-label="A dinosaur shoves another player on a wooden deck high above the lava, and they go flying off the edge."
+  >
+    <source src="/videos/bnb-boop.mp4" type="video/mp4" />
+  </video>
+  <figcaption class="mt-2 text-center text-sm italic text-gray-500 dark:text-gray-400">
+    Still the best feeling in the game.
+  </figcaption>
+</figure>
+
+The free demo is out in **January**. It plays with up to 16 people and has bots, so it still works if you only have one friend (I've been there). After that, the plan is Steam Next Fest in June.
+
+I've also started posting short videos on YouTube Shorts, Instagram Reels and TikTok, which is a big step for someone who'd rather do literally anything than marketing. In the first couple of weeks they've had over 8,000 views, with "Climb or Burn" passing 1,000 on its own. If you've watched one, thank you, the algorithm and I both appreciate it.
+
+<figure class="flex flex-col items-center">
+  <Image src={shortsRow} alt="A row of Boop n Burn short videos on TikTok, with view counts from 220 to 791." class="max-w-full rounded-md" />
+  <figcaption class="mt-2 text-center text-sm italic text-gray-500 dark:text-gray-400">
+    Turns out people like watching cartoon characters fall into lava. Who knew.
+  </figcaption>
+</figure>
+
+### **Save File 0**
+
+At Halloween I [announced Save File 0](/devlog-13-save-file-0), a first-person survival horror game for the Game Boy Color with a few tricks up its sleeve. It runs on real hardware, and seeing it boot on my own GBC was one of the best moments of the year. More on that in 2027.
+
+<figure class="flex flex-col items-center">
+  <Image src={sf0Hero} alt="Save File 0 on the Game Boy Color." class="max-w-full rounded-md" />
+</figure>
+
+### **A Game Jam Silver Medal**
+
+In December I entered Micro Jam 071, theme Coffee, and made **[Rush Hour Roast](https://ki10games.itch.io/rush-hour-roast)** over a weekend. You drive a coffee van around town, park up where the crowds are and serve orders before your rival steals your customers. It came **2nd in Best Ziva Entries**, which I'm still a bit chuffed about.
+
+<figure class="flex flex-col items-center">
+  <video
+    class="w-full rounded-md"
+    autoplay
+    loop
+    muted
+    playsinline
+    preload="metadata"
+    poster="/videos/rush-hour-roast-poster.jpg"
+    aria-label="A coffee van gets air off a ramp while caffeinated, then the serving minigame shows a streak of arrow inputs for a festive special."
+  >
+    <source src="/videos/rush-hour-roast.mp4" type="video/mp4" />
+  </video>
+  <figcaption class="mt-2 text-center text-sm italic text-gray-500 dark:text-gray-400">
+    Rush Hour Roast. Made in a weekend, fuelled by the theme.
+  </figcaption>
+</figure>
+
+### **The Not So Fun Bit**
+
+In October I was let go from Cloud Imperium Games. I won't pretend that wasn't rough. Two months of applications, interviews and a lot of staring at job boards. But it pushed me to do more with Ki10. I started offering QA testing through the studio and picked up my first freelance clients, and this week I started as a QA Tester at 10:10 Games in Warrington.
+
+Thanks to everyone who shared posts, sent jobs my way or just checked in. It genuinely helped.
+
+### **2027**
+
+The Boop n Burn demo in January, festivals, Next Fest in June, more Save File 0, more jams and probably more ideas than I have time for.
+
+The new goal is 100 wishlists. Ki100 doesn't have the same ring to it, but I'll take it. If you want to help get us there, it's free and takes a couple of clicks:
+
+<figure class="flex flex-col items-center">
+  <iframe
+    class="w-full max-w-2xl rounded-md"
+    src="https://store.steampowered.com/widget/2988610/"
+    title="Boop n Burn on Steam"
+    height="190"
+    style={{ border: 0 }}
+    loading="lazy"
+  ></iframe>
+</figure>
+
+<div class="not-prose my-8 flex justify-center">
+  <a href={steamLink} class="btn-primary px-6 py-3" target="_blank" rel="noopener">
+    Wishlist Boop n Burn on Steam
+  </a>
+</div>
+
+And if you fancy a game, come and say hi on [Discord](https://discord.gg/NqtVzsmj3A).
+
+Thanks for reading, and have a great Christmas.
+
+Mark
