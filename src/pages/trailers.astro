@@ -1,6 +1,8 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import { Icon } from 'astro-icon/components';
+import EnquiryForm from '~/components/common/EnquiryForm.astro';
+import { studio } from '~/data/studio';
 import TrailerPlayer from '~/components/common/TrailerPlayer.astro';
 import YouTubeEmbed from '~/components/common/YouTubeEmbed.astro';
 
@@ -52,6 +54,7 @@ const faqs = [
 ];
 
 function enquiry(name: string) {
+  if (studio.enquiryFormKey) return '#enquire';
   const lines = [
     'Hi Ki10 Games,', '', 'I would like to enquire about a trailer.',
     '', 'Game name / link:', 'Package or budget: ' + name, 'Footage or build ready (Y/N):',
@@ -72,7 +75,7 @@ function enquiry(name: string) {
         <h1>Need a trailer for your game?</h1>
         <p class="hero-sub">I'm Mark. I make the trailers for <strong>our own games</strong>, and I recorded most of the footage in the first gameplay trailer for <strong>Smalland</strong> when I worked at Merge Games. If you've got a game and no trailer, I can help.</p>
         <div class="buttons">
-          <a class="btn primary" href={enquiry('Trailer')}>Ask about a trailer <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
+          <a class="btn primary" href={enquiry('Trailer')} data-enquire={'Trailer'}>Ask about a trailer <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
           <a class="btn ghost" href="#work">Watch some <Icon name="tabler:arrow-down" aria-hidden="true" /></a>
         </div>
         <p class="hero-note"><Icon name="tabler:circle-check" aria-hidden="true" /> From £60 · Real gameplay only</p>
@@ -134,7 +137,7 @@ function enquiry(name: string) {
           <p class="for">{pkg.for}</p><div class="plan-divider"></div>
           <p class="list-label">INCLUDED</p>
           <ul>{pkg.features.map((item) => <li><Icon name="tabler:check" aria-hidden="true" /> {item}</li>)}</ul>
-          <a class="plan-link" href={enquiry(pkg.name)}>Enquire about {pkg.name} <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
+          <a class="plan-link" href={enquiry(pkg.name)} data-enquire={pkg.name}>Enquire about {pkg.name} <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
         </article>)}
       </div>
       <p class="pricing-fine">Prices are in pounds, or US dollars if you're outside the UK. Paid music isn't included. I'll confirm the price and any VAT before we start.</p>
@@ -146,7 +149,7 @@ function enquiry(name: string) {
       <div class="faq-list">{faqs.map(([question, answer]) => <details><summary>{question}<Icon name="tabler:plus" aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
     </section>
 
-    <section class="bottom container"><div class="bottom-panel"><p class="eyebrow">KI10 GAMES / TRAILERS</p><h2>Got a game<br /><em>people should see?</em></h2><p>Tell me a bit about it and what the trailer's for, and I'll let you know how I can help.</p><div class="buttons"><a class="btn primary" href={enquiry('Trailer')}>Get a trailer quote <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div><p class="email">Or email <a href="mailto:business@ki10games.com">business@ki10games.com</a></p></div></section>
+    <section class="bottom container"><div class="bottom-panel"><p class="eyebrow">KI10 GAMES / TRAILERS</p><h2>Got a game<br /><em>people should see?</em></h2><p>Tell me a bit about it and what the trailer's for, and I'll let you know how I can help.</p><div class="buttons">{!studio.enquiryFormKey && (<a class="btn primary" href={enquiry('Trailer')} data-enquire={'Trailer'}>Get a trailer quote <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>)}</div><EnquiryForm service="Trailer" options={['Not sure yet', ...packages.map((pkg) => pkg.name)]} detailLabel="What's the trailer for?" /><p class="email">Or email <a href="mailto:business@ki10games.com">business@ki10games.com</a></p></div></section>
   </div>
 </Layout>
 <style>

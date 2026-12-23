@@ -1,6 +1,8 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import { Icon } from 'astro-icon/components';
+import EnquiryForm from '~/components/common/EnquiryForm.astro';
+import { studio } from '~/data/studio';
 import { Image } from 'astro:assets';
 import markPhoto from '~/assets/images/team-mark.webp';
 
@@ -119,6 +121,7 @@ const faqs = [
 ];
 
 function enquiry(name: string) {
+  if (studio.enquiryFormKey) return '#enquire';
   const lines = [
     'Hi Ki10 Games,', '', 'I would like to enquire about manual game QA.',
     '', 'Game name / link:', 'Platform:', 'Build available (Y/N):',
@@ -139,7 +142,7 @@ function enquiry(name: string) {
         <h1>Need another pair of eyes on your game?</h1>
         <p class="hero-sub">I'm Mark. I've spent <strong>10 years testing games</strong> at places like Supermassive Games, Creative Assembly and Unity, and now I make my own at Ki10. If you've got a demo or a build that needs another pair of eyes, I can help.</p>
         <div class="buttons">
-          <a class="btn primary" href={enquiry('Project enquiry')}>Ask about testing <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
+          <a class="btn primary" href={enquiry('Project enquiry')} data-enquire={'Project enquiry'}>Ask about testing <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
           <a class="btn ghost" href="#packages">See prices <Icon name="tabler:arrow-down" aria-hidden="true" /></a>
         </div>
         <p class="hero-note"><Icon name="tabler:circle-check" aria-hidden="true" /> From £35 · One-off or monthly</p>
@@ -185,7 +188,7 @@ function enquiry(name: string) {
       <p class="eyebrow">GOT SOMETHING COMING UP?</p>
       <h2>Next Fest, a showcase<br /><em>or a launch?</em></h2>
       <p>When you've been working on the same game for months, it's really hard to spot its problems. Tell me what you're getting ready for and we'll work out what needs checking first.</p>
-      <a href={enquiry('Milestone testing')} class="text-cta">Tell me about your game <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
+      <a href={enquiry('Milestone testing')} data-enquire={'Milestone testing'} class="text-cta">Tell me about your game <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
     </div></section>
 
     <section id="packages" class="section container pricing">
@@ -199,12 +202,12 @@ function enquiry(name: string) {
           <p class="for">{pkg.for}</p><div class="plan-divider"></div>
           <p class="list-label">INCLUDED</p>
           <ul>{pkg.features.map((item) => <li><Icon name="tabler:check" aria-hidden="true" /> {item}</li>)}</ul>
-          <a class="plan-link" href={enquiry(pkg.name)}>Enquire about {pkg.name} <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
+          <a class="plan-link" href={enquiry(pkg.name)} data-enquire={pkg.name}>Enquire about {pkg.name} <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
         </article>)}
       </div>
       <p class="pricing-fine">Prices are in pounds, or US dollars if you're outside the UK. One-off packages cover one build, so retests and later builds are quoted separately. I'll confirm the price, platforms and any VAT before we start.</p>
-      <div class="custom"><Icon name="tabler:messages" aria-hidden="true" /><div><strong>Need something different?</strong><p>£32 / US$40 an hour for anything that doesn't fit a package. Tell me what you need and what you can spend, and I'll be honest about what I can do for it.</p></div><a href={enquiry('Custom testing')}>Get in touch <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div>
-      <div class="custom"><Icon name="tabler:device-gamepad-2" aria-hidden="true" /><div><strong>After a console port?</strong><p>I'm not taking on ports yet. I'm putting our own games on console first, so I've been through it myself before I touch yours. If you'd like to hear when I start, let me know.</p></div><a href={enquiry('Console ports')}>Keep me posted <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div>
+      <div class="custom"><Icon name="tabler:messages" aria-hidden="true" /><div><strong>Need something different?</strong><p>£32 / US$40 an hour for anything that doesn't fit a package. Tell me what you need and what you can spend, and I'll be honest about what I can do for it.</p></div><a href={enquiry('Custom testing')} data-enquire={'Custom testing'}>Get in touch <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div>
+      <div class="custom"><Icon name="tabler:device-gamepad-2" aria-hidden="true" /><div><strong>After a console port?</strong><p>I'm not taking on ports yet. I'm putting our own games on console first, so I've been through it myself before I touch yours. If you'd like to hear when I start, let me know.</p></div><a href={enquiry('Console ports')} data-enquire={'Console ports'}>Keep me posted <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div>
     </section>
 
     <section class="section container sample-section">
@@ -217,7 +220,7 @@ function enquiry(name: string) {
     </section>
 
     <section class="booking"><div class="container booking-grid">
-      <div><p class="eyebrow">HOW IT WORKS</p><h2>From first email<br /><em>to bug report.</em></h2><p>There's no checkout on this page. We'll talk about your game first and agree what you're getting, then I'll send an invoice so it's all clear before I start.</p><a class="btn light" href={enquiry('New project')}>Get in touch <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div>
+      <div><p class="eyebrow">HOW IT WORKS</p><h2>From first email<br /><em>to bug report.</em></h2><p>There's no checkout on this page. We'll talk about your game first and agree what you're getting, then I'll send an invoice so it's all clear before I start.</p><a class="btn light" href={enquiry('New project')} data-enquire={'New project'}>Get in touch <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div>
       <ol><li><span>01</span><div><strong>Tell me about your game</strong><p>Your platform, how I get the build, and what's coming up next.</p></div></li><li><span>02</span><div><strong>Agree the details</strong><p>We agree the platforms, what to focus on, the price and when you'll get the report.</p></div></li><li><span>03</span><div><strong>Pay the invoice</strong><p>I'll send an invoice with payment details. Small one-off packages are paid before I start.</p></div></li><li><span>04</span><div><strong>Get your report</strong><p>Bugs ranked by priority, with evidence and a short summary.</p></div></li></ol>
     </div></section>
 
@@ -226,7 +229,7 @@ function enquiry(name: string) {
       <div class="faq-list">{faqs.map(([question, answer]) => <details><summary>{question}<Icon name="tabler:plus" aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
     </section>
 
-    <section class="bottom container"><div class="bottom-panel"><p class="eyebrow">KI10 GAMES / QA SERVICES</p><h2>Got a build<br /><em>you'd like checked?</em></h2><p>Tell me a bit about your game and I'll let you know how I can help.</p><div class="buttons"><a class="btn primary" href={enquiry('Project enquiry')}>Get a testing quote <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a><a class="btn outline" href="/projects">See our games <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div><p class="email">Or email <a href="mailto:business@ki10games.com">business@ki10games.com</a></p></div></section>
+    <section class="bottom container"><div class="bottom-panel"><p class="eyebrow">KI10 GAMES / QA SERVICES</p><h2>Got a build<br /><em>you'd like checked?</em></h2><p>Tell me a bit about your game and I'll let you know how I can help.</p><div class="buttons">{!studio.enquiryFormKey && (<a class="btn primary" href={enquiry('Project enquiry')} data-enquire={'Project enquiry'}>Get a testing quote <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>)}<a class="btn outline" href="/projects">See our games <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div><EnquiryForm service="QA" options={['Not sure yet', ...packages.map((pkg) => pkg.name), 'Custom testing']} detailLabel="What would you like me to look at?" /><p class="email">Or email <a href="mailto:business@ki10games.com">business@ki10games.com</a></p></div></section>
   </div>
 </Layout>
 <style>

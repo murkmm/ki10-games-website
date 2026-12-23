@@ -3,7 +3,7 @@ title: 'Privacy Policy'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: October 29, 2026
+_Last updated_: December 23, 2026
 
 This Privacy Policy describes how Ki10 Games ("the Company", "We", "Us", or "Our") collects, uses, and protects your information when you use our website, located at ki10games.com (the "Website"). It also explains your privacy rights and how the law protects you.
 
@@ -39,6 +39,8 @@ We collect and process personal data that you voluntarily provide to us when you
 
 We may collect Usage Data automatically when you visit the Website. This may include your IP address, browser type, pages you visit, and the time and date of your visit. This data helps us improve our website and services.
 
+We use **GoatCounter** to count visits. It records things like the page you visited, the site you came from, your browser, screen size, language and country. It doesn't set cookies on your device or store your IP address, and we only use it to see which pages people find useful.
+
 ### Tracking Technologies and Cookies
 
 We use cookies and similar tracking technologies to track activity on our Website and store certain information. You can set your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, you may not be able to use some parts of our Service.
@@ -57,7 +59,7 @@ We use your Personal Data for the following purposes:
 
 We do not sell your personal data. We may share your information with the following:
 
-- **Service Providers**: We use third-party services like **Mailchimp** to manage our mailing list. If you book paid work, we may also use a payment processor (such as Stripe) or business invoicing provider to send bills and process payments. Each provider processes data as necessary for its service, under the applicable arrangements.
+- **Service Providers**: We use third-party services like **Mailchimp** to manage our mailing list and **GoatCounter** to count visits to our Website. If you book paid work, we may also use a payment processor (such as Stripe) or business invoicing provider to send bills and process payments. Each provider processes data as necessary for its service, under the applicable arrangements.
 - **For legal purposes**: We may disclose your data if required to do so by law or in response to a valid request by a public authority.
 
 ## Retention of Your Personal Data

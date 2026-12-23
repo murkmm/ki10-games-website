@@ -27,11 +27,33 @@ import { ANALYTICS } from 'astrowind:config';
 {
   /* Free, cookieless option. Set `analytics.vendors.goatcounter.code` in config.yaml to switch it on. */
   ANALYTICS?.vendors?.goatcounter?.code ? (
-    <script
-      is:inline
-      async
-      data-goatcounter={`https://${ANALYTICS.vendors.goatcounter.code}.goatcounter.com/count`}
-      src="https://gc.zgo.at/count.js"
-    />
+    <Fragment>
+      <script is:inline>
+        // Page changes don't do a full reload here, so count each one ourselves. Also counts clicks on our email links.
+        if (!window.ki10Count) {
+          window.goatcounter = { no_onload: true };
+          let lastPath = null;
+          window.ki10Count = function () {
+            if (!window.goatcounter.count || lastPath === location.pathname) return;
+            window.goatcounter.count(lastPath === null ? undefined : { referrer: '' });
+            lastPath = location.pathname;
+          };
+          document.addEventListener('astro:page-load', window.ki10Count);
+          document.addEventListener('click', function (event) {
+            const link = event.target.closest && event.target.closest('a[href^="mailto:"]');
+            if (link && window.goatcounter.count) {
+              window.goatcounter.count({ path: 'email-click' + location.pathname, title: 'Email link clicked', event: true });
+            }
+          });
+        }
+      </script>
+      <script
+        is:inline
+        async
+        data-goatcounter={`https://${ANALYTICS.vendors.goatcounter.code}.goatcounter.com/count`}
+        src="https://gc.zgo.at/count.js"
+        onload="window.ki10Count()"
+      />
+    </Fragment>
   ) : null
 }
