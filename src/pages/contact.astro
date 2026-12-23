@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import NewsletterForm from '~/components/common/NewsletterForm.astro';
 import CopyButton from '~/components/common/CopyButton.astro';
+import EnquiryForm from '~/components/common/EnquiryForm.astro';
 import { studio } from '~/data/studio';
 
 const metadata = {
@@ -106,6 +107,28 @@ const metadata = {
         </div>
       </div>
     </section>
+
+    <!-- General message form (QA and trailer enquiries have their own on those pages) -->
+    {
+      studio.enquiryFormKey && (
+        <section class="mt-12" aria-labelledby="message-heading">
+          <div class="ki10-card mx-auto max-w-2xl p-6 sm:p-8">
+            <h2
+              id="message-heading"
+              class="font-heading text-2xl font-extrabold tracking-tight text-heading sm:text-3xl"
+            >
+              Send us a message
+            </h2>
+            <p class="mt-2 text-muted">For everything else. Pick what it’s about and it’ll go straight to our inbox.</p>
+            <EnquiryForm
+              service="Contact"
+              options={['Just saying hello', 'Press', 'Publishing or partnerships', 'Bug or feedback', 'Something else']}
+              detailLabel="Your message"
+            />
+          </div>
+        </section>
+      )
+    }
 
     <!-- Mailing List (preserves #newsletter anchor!) -->
     <section id="newsletter" class="mt-12 scroll-mt-24">

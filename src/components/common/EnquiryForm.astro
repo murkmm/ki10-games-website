@@ -1,17 +1,18 @@
 ---
 /**
- * Enquiry form for the QA and Trailers pages. Sends to our inbox through Web3Forms.
+ * Enquiry form for the QA, Trailers and Contact pages. Sends to our inbox through Web3Forms.
  * Only shows once `studio.enquiryFormKey` is set in src/data/studio.ts.
  */
 import { studio } from '~/data/studio';
 
 export interface Props {
-  service: 'QA' | 'Trailer';
+  service: 'QA' | 'Trailer' | 'Contact';
   options: string[];
   detailLabel: string;
 }
 
 const { service, options, detailLabel } = Astro.props;
+const isContact = service === 'Contact';
 const field =
   'mt-1.5 w-full rounded-xl border border-ink bg-card px-4 py-3 text-base text-default placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25';
 const label = 'block text-sm font-semibold text-heading';
@@ -25,9 +26,15 @@ const label = 'block text-sm font-semibold text-heading';
       action="https://api.web3forms.com/submit"
       method="POST"
       data-enquiry-form
+      data-sent={isContact ? 'Got it, thanks! We’ll get back to you by email.' : 'Got it, thanks! I’ll get back to you by email.'}
+      data-failed={
+        isContact
+          ? 'Sorry, that didn’t send. Please email contact@ki10games.com instead.'
+          : 'Sorry, that didn’t send. Please email business@ki10games.com instead and I’ll get back to you.'
+      }
     >
       <input type="hidden" name="access_key" value={studio.enquiryFormKey} />
-      <input type="hidden" name="subject" value={`${service} enquiry from ki10games.com`} />
+      <input type="hidden" name="subject" value={isContact ? 'Message from ki10games.com' : `${service} enquiry from ki10games.com`} />
       <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
       <div class="grid gap-5 sm:grid-cols-2">
         <label class={label}>
@@ -39,31 +46,35 @@ const label = 'block text-sm font-semibold text-heading';
           <input class={field} type="email" name="email" autocomplete="email" required maxlength="200" />
         </label>
       </div>
-      <label class={label}>
-        Your game (name or link)
-        <input class={field} type="text" name="game" required maxlength="300" />
-      </label>
-      <div class="grid gap-5 sm:grid-cols-2">
+      {!isContact && (
         <label class={label}>
-          What are you after?
-          <select class={field} name="package">
+          Your game (name or link)
+          <input class={field} type="text" name="game" required maxlength="300" />
+        </label>
+      )}
+      <div class:list={['grid gap-5', { 'sm:grid-cols-2': !isContact }]}>
+        <label class={label}>
+          {isContact ? 'What’s it about?' : 'What are you after?'}
+          <select class={field} name={isContact ? 'topic' : 'package'}>
             {options.map((option) => (
               <option value={option}>{option}</option>
             ))}
           </select>
         </label>
-        <label class={label}>
-          When do you need it?
-          <input class={field} type="text" name="needed_by" placeholder="Not sure yet is fine" maxlength="100" />
-        </label>
+        {!isContact && (
+          <label class={label}>
+            When do you need it?
+            <input class={field} type="text" name="needed_by" placeholder="Not sure yet is fine" maxlength="100" />
+          </label>
+        )}
       </div>
       <label class={label}>
         {detailLabel}
-        <textarea class={field} name="message" rows="4" maxlength="4000" />
+        <textarea class={field} name="message" rows={isContact ? 5 : 4} maxlength="4000" required={isContact} />
       </label>
       <div>
         <button type="submit" class="btn-primary">
-          Send enquiry
+          {isContact ? 'Send message' : 'Send enquiry'}
         </button>
         <p class="mt-3 text-sm text-muted" role="status" aria-live="polite" data-enquiry-status />
         <p class="mt-2 text-xs text-muted">
@@ -82,7 +93,7 @@ const label = 'block text-sm font-semibold text-heading';
     form.dataset.ready = 'true';
     const status = form.querySelector<HTMLElement>('[data-enquiry-status]')!;
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-    const select = form.querySelector<HTMLSelectElement>('select[name="package"]')!;
+    const select = form.querySelector<HTMLSelectElement>('select')!;
 
     document.querySelectorAll<HTMLAnchorElement>('a[data-enquire]').forEach((link) =>
       link.addEventListener('click', () => {
@@ -105,10 +116,9 @@ const label = 'block text-sm font-semibold text-heading';
         const result = await response.json().catch(() => ({}));
         if (!response.ok || !result.success) throw new Error('not sent');
         form.reset();
-        status.textContent = 'Got it, thanks! I’ll get back to you by email.';
+        status.textContent = form.dataset.sent ?? '';
       } catch {
-        status.textContent =
-          'Sorry, that didn’t send. Please email business@ki10games.com instead and I’ll get back to you.';
+        status.textContent = form.dataset.failed ?? '';
       } finally {
         button.disabled = false;
       }
