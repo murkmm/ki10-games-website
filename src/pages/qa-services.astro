@@ -39,14 +39,44 @@ const packages = [
     for: 'Upcoming showcases, demos and releases',
     features: ['Testing focused on your biggest risks', 'Bug reports with steps, severity and evidence', 'A written summary of how ready it is to release'],
   },
+  {
+    name: 'Full Pass',
+    price: '330',
+    usd: '420',
+    hours: '12 hours',
+    line: 'Start to finish, or as much of it as we can fit in.',
+    for: 'Full games, longer demos and big updates',
+    features: ['Everything in Release Readiness', 'More time on progression, saves and odd edge cases', 'Honest notes on pacing and where I lost interest'],
+  },
+  {
+    name: 'Console Prep',
+    price: '210',
+    usd: '270',
+    hours: '6 hours',
+    line: "Find the obvious problems before you're on a console.",
+    for: 'PC games heading to Xbox, PlayStation or Switch',
+    features: ['Your PC build, played with a controller', 'Pausing, saving, unplugged controllers and small text', "A list of what's likely to need fixing first"],
+  },
+  {
+    name: 'Monthly Testing',
+    price: '280',
+    usd: '350',
+    per: 'a month',
+    hours: '10 hours a month',
+    line: 'The same tester on every build.',
+    for: 'Games in development with regular builds',
+    features: ['Use the hours on whatever needs it most', 'Retesting your fixes is included in the hours', "I get to know your game, so I'll spot what's changed"],
+  },
 ];
 
 const faqs = [
-  ['What can you test?', "Mainly Windows PC and Android. I can sometimes test on Steam Deck too, depending on the build. I'll check your device and build requirements before you book. I don't do console certification."],
+  ['What can you test?', "Mainly Windows PC and Android. I can sometimes test on Steam Deck too, depending on the build. I'll check your device and build requirements before you book. I don't do official console certification, but Console Prep can help you get ready for it."],
+  ['What is Console Prep?', "I've tested games against Sony, Xbox and Nintendo's requirements, so I know the sort of thing that catches people out. I play your PC build with a controller and tell you what I'd fix first. It isn't an official certification test and it can't promise you'll pass, but it should save you some nasty surprises."],
+  ['How does Monthly Testing work?', "You get 10 hours a month to use however you like. It's paid at the start of each month, you can stop whenever you want, and unused hours carry over for one month. If you need more, extra hours are £28 / US$35 each."],
   ['Do the package hours include reporting?', "Yes. The hours cover the testing and writing up the report, for one build. We'll agree what to focus on before I start."],
   ['How do booking and payment work?', "Email me about your game and I'll confirm the platforms, what I'll test, when you'll get the report and a fixed price. Once you're happy, I'll send an invoice. Small one-off packages are paid before I start, and all payments go through the invoice, not this website."],
   ['Can you sign an NDA?', "Yes. I'm happy to agree reasonable confidentiality terms before you send a private build, and I never share client builds or reports without permission."],
-  ['Do you include retesting?', 'Each booking covers one build. Retesting fixes or checking later builds is quoted separately.'],
+  ['Do you include retesting?', 'One-off packages cover one build, so retesting fixes or checking later builds is quoted separately. With Monthly Testing, retests just come out of your hours.'],
   ['How soon will I get my report?', "We'll agree a delivery date before you book, based on when your build's ready and when I'm free."],
   ['What if no bugs are found?', "You'll still get an honest summary of what I tested and anything I noticed. I'll never make up bugs or promise a certain number of them."],
   ['Does your testing guarantee a bug-free launch?', "No. No amount of testing can promise that. What I can do is show you what's broken and where the risks are, so you can decide what to fix first."],
@@ -118,18 +148,19 @@ function enquiry(name: string) {
       <div class="center"><p class="eyebrow orange">PRICES</p><h2>Pick a package,<br /><em>or ask for something else.</em></h2><p>Each package is a set number of hours, including writing up the report. Before I start, we'll agree what to focus on.</p></div>
       <div class="plans">
         {packages.map((pkg) => <article class="plan">
-          <p class="plan-hours">{pkg.hours} total · testing + reporting</p>
+          <p class="plan-hours">{pkg.hours}{!pkg.per && ' total'} · testing + reporting</p>
           <h3>{pkg.name}</h3><p class="plan-sub">{pkg.line}</p>
-          <p class="price"><span>£</span>{pkg.price}</p>
-          <p class="price-usd">or US${pkg.usd}</p>
+          <p class="price"><span>£</span>{pkg.price}{pkg.per && <small>{pkg.per}</small>}</p>
+          <p class="price-usd">or US${pkg.usd}{pkg.per && ` ${pkg.per}`}</p>
           <p class="for">{pkg.for}</p><div class="plan-divider"></div>
           <p class="list-label">INCLUDED</p>
           <ul>{pkg.features.map((item) => <li><Icon name="tabler:check" aria-hidden="true" /> {item}</li>)}</ul>
           <a class="plan-link" href={enquiry(pkg.name)}>Enquire about {pkg.name} <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
         </article>)}
       </div>
-      <p class="pricing-fine">Prices are in pounds, or US dollars if you're outside the UK. Each package covers one build, so retests and later builds are quoted separately. I'll confirm the price, platforms and any VAT before we start.</p>
-      <div class="custom"><Icon name="tabler:messages" aria-hidden="true" /><div><strong>Need ongoing testing?</strong><p>£32 / US$40 an hour, or £28 / US$35 an hour if you book 10 hours or more a month. Good for regular builds, bigger milestones or anything that doesn't fit a package.</p></div><a href={enquiry('Custom testing')}>Get in touch <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div>
+      <p class="pricing-fine">Prices are in pounds, or US dollars if you're outside the UK. One-off packages cover one build, so retests and later builds are quoted separately. I'll confirm the price, platforms and any VAT before we start.</p>
+      <div class="custom"><Icon name="tabler:messages" aria-hidden="true" /><div><strong>Need something different?</strong><p>£32 / US$40 an hour for anything that doesn't fit a package. Tell me what you need and what you can spend, and I'll be honest about what I can do for it.</p></div><a href={enquiry('Custom testing')}>Get in touch <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div>
+      <div class="custom"><Icon name="tabler:device-gamepad-2" aria-hidden="true" /><div><strong>After a console port?</strong><p>I'm not taking on ports yet. I'm putting our own games on console first, so I've been through it myself before I touch yours. If you'd like to hear when I start, let me know.</p></div><a href={enquiry('Console ports')}>Keep me posted <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div>
     </section>
 
     <section class="section container sample-section">
@@ -197,7 +228,7 @@ function enquiry(name: string) {
 .plan:hover{border-color:var(--ember);transform:translateY(-4px);box-shadow:0 20px 40px -18px color-mix(in srgb,var(--ember) 35%,transparent)}
 .plan-hours{font-size:.75rem;color:var(--muted)}.plan h3{font-size:1.4rem;font-weight:800;margin:.8rem 0 .3rem}
 .plan-sub{font-size:.9rem;color:var(--muted);min-height:2.7rem}.price{font-size:2.9rem;font-weight:800;letter-spacing:-.04em;margin:.9rem 0}
-.price span{font-size:2rem}.price-usd{font-size:.82rem;color:var(--muted);margin:-.6rem 0 .9rem}.for{font-size:.87rem;color:var(--muted);line-height:1.6;min-height:3rem}
+.price span{font-size:2rem}.price small{font-size:1rem;font-weight:700;letter-spacing:0;color:var(--muted);margin-left:.45rem}.price-usd{font-size:.82rem;color:var(--muted);margin:-.6rem 0 .9rem}.for{font-size:.87rem;color:var(--muted);line-height:1.6;min-height:3rem}
 .plan-divider{border-top:1px solid var(--line);margin:1.1rem 0}.list-label{font-size:.72rem;font-weight:750;color:var(--ember-text)}
 .plan ul{display:grid;gap:.75rem;flex:1;margin:1rem 0 1.8rem}.plan li{display:flex;align-items:flex-start;gap:.5rem;font-size:.89rem;line-height:1.5}
 .plan li :global(svg){width:16px;height:16px;flex:none;color:var(--aw-color-mint)}
