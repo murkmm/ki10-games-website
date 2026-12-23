@@ -23,3 +23,15 @@ import { ANALYTICS } from 'astrowind:config';
     />
   ) : null
 }
+
+{
+  /* Free, cookieless option. Set `analytics.vendors.goatcounter.code` in config.yaml to switch it on. */
+  ANALYTICS?.vendors?.goatcounter?.code ? (
+    <script
+      is:inline
+      async
+      data-goatcounter={`https://${ANALYTICS.vendors.goatcounter.code}.goatcounter.com/count`}
+      src="https://gc.zgo.at/count.js"
+    />
+  ) : null
+}

@@ -70,6 +70,10 @@ analytics:
       # Sign up at plausible.io, add ki10games.com, then put the domain here.
       domain: null # or "ki10games.com"
       src: 'https://plausible.io/js/script.js'
+    goatcounter:
+      # Free and cookieless. Sign up at goatcounter.com, then put the code here,
+      # e.g. "ki10games" for ki10games.goatcounter.com.
+      code: null
 
 ui:
   theme: 'system' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"

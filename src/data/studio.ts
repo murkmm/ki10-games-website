@@ -31,6 +31,7 @@ export const studio = {
     { title: 'Discord', ariaLabel: 'Discord', icon: 'tabler:brand-discord', href: 'https://discord.gg/NqtVzsmj3A' },
     { title: 'YouTube', ariaLabel: 'YouTube', icon: 'tabler:brand-youtube', href: 'https://youtube.com/@official.ki10games' },
     { title: 'TikTok', ariaLabel: 'TikTok', icon: 'tabler:brand-tiktok', href: 'https://www.tiktok.com/@ki10.games' },
+    { title: 'Instagram', ariaLabel: 'Instagram', icon: 'tabler:brand-instagram', href: 'https://www.instagram.com/ki10.games/' },
     { title: 'X (Twitter)', ariaLabel: 'X', icon: 'tabler:brand-x', href: 'https://x.com/Ki10Games/' },
     { title: 'Steam', ariaLabel: 'Steam', icon: 'tabler:brand-steam', href: 'https://steamcommunity.com/groups/Ki10Games' },
   ] satisfies SocialLink[],

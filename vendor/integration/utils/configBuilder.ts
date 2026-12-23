@@ -81,6 +81,10 @@ export interface AnalyticsConfig {
       /** Self-hosted instances override this. */
       src?: string;
     };
+    /** Free, cookieless option. Set `code` to the site's GoatCounter code to enable. */
+    goatcounter: {
+      code?: string;
+    };
   };
 }
 
@@ -196,6 +200,9 @@ const getAnalytics = (config: Config) => {
       plausible: {
         domain: undefined,
         src: 'https://plausible.io/js/script.js',
+      },
+      goatcounter: {
+        code: undefined,
       },
     },
   };
