@@ -5,7 +5,7 @@ import TrailerPlayer from '~/components/common/TrailerPlayer.astro';
 import YouTubeEmbed from '~/components/common/YouTubeEmbed.astro';
 
 const metadata = {
-  title: 'Indie Game Trailers from £120 | Ki10 Games',
+  title: 'Indie Game Trailers from £60 | Ki10 Games',
   description:
     'Gameplay trailers and teasers for indie games, made by Mark McManus at Ki10 Games. Real gameplay, fixed prices and no waffle.',
 };
@@ -13,8 +13,8 @@ const metadata = {
 const packages = [
   {
     name: 'Teaser',
-    price: '120',
-    usd: '150',
+    price: '60',
+    usd: '75',
     hours: 'Up to 30 seconds',
     line: 'Something short to get people interested.',
     for: 'Announcements, social posts and coming soon pages',
@@ -22,8 +22,8 @@ const packages = [
   },
   {
     name: 'Gameplay Trailer',
-    price: '195',
-    usd: '250',
+    price: '120',
+    usd: '150',
     hours: 'Up to 60 seconds',
     line: 'The main trailer for your store page.',
     for: 'Steam pages, demos, Next Fest and launches',
@@ -31,8 +31,8 @@ const packages = [
   },
   {
     name: 'Trailer + Playtest',
-    price: '330',
-    usd: '420',
+    price: '225',
+    usd: '285',
     hours: 'Up to 60 seconds + 3 hours of testing',
     line: 'I play it, record it and tell you what broke.',
     for: 'Demos and launches that need both',
@@ -42,10 +42,10 @@ const packages = [
 
 const faqs = [
   ['What do you need from me?', "Either clean gameplay footage or a build I can play on Windows PC or Android, plus your logo and any key art. If you've got a trailer you love, send me that too so I know what you're after."],
-  ['Can you record the footage?', "Yes. It's £60 / US$80 on top of a Teaser or Gameplay Trailer, and it's already included in Trailer + Playtest. I'll need a build that's stable enough to play."],
+  ['Can you record the footage?', "Yes. It's £40 / US$50 on top of a Teaser or Gameplay Trailer, and it's already included in Trailer + Playtest. I'll need a build that's stable enough to play."],
   ['What about music?', "You can send me your own track, or I'll find one that's licensed for commercial use. If a track costs money or needs a credit, I'll tell you before I use it."],
-  ['What counts as a round of changes?', "You watch it and send me everything you'd like changed in one go, and I'll do it. Two rounds are included, and extra ones are £32 / US$40 an hour."],
-  ['What do I get at the end?', "A 1080p video file ready for Steam and YouTube. If you'd like a vertical version for Shorts, TikTok and Reels, that's £40 / US$50."],
+  ['What counts as a round of changes?', "You watch it and send me everything you'd like changed in one go, and I'll do it. Two rounds are included, and extra ones are £25 / US$30 each."],
+  ['What do I get at the end?', "A 1080p video file ready for Steam and YouTube. If you'd like a vertical version for Shorts, TikTok and Reels, that's £20 / US$25."],
   ['Do you make cinematic or animated trailers?', "No. I make trailers from real gameplay. If you want something fully animated, you need an animator, and I'd rather tell you that than take your money."],
   ['Will it get me more wishlists?', "I can't promise that, and I'd be wary of anyone who does. A good trailer shows people what your game is quickly, and that gives you a better chance."],
   ['How do booking and payment work?', "Email me about your game and I'll confirm what you're getting, when you'll get it and a fixed price. Then I'll send an invoice, which is paid before I start."],
@@ -70,12 +70,12 @@ function enquiry(name: string) {
       <div class="hero-copy">
         <p class="eyebrow hero-kicker"><span class="pulse"></span> KI10 GAMES / TRAILERS</p>
         <h1>Need a trailer for your game?</h1>
-        <p class="hero-sub">I'm Mark. I make the trailers for <strong>our own games</strong>, and I made the launch trailer for <strong>Smalland: Survive the Wilds</strong> when I worked at Merge Games. If you've got a game and no trailer, I can help.</p>
+        <p class="hero-sub">I'm Mark. I make the trailers for <strong>our own games</strong>, and I recorded most of the footage in the launch trailer for <strong>Smalland: Survive the Wilds</strong> when I worked at Merge Games. If you've got a game and no trailer, I can help.</p>
         <div class="buttons">
           <a class="btn primary" href={enquiry('Trailer')}>Ask about a trailer <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
           <a class="btn ghost" href="#work">Watch some <Icon name="tabler:arrow-down" aria-hidden="true" /></a>
         </div>
-        <p class="hero-note"><Icon name="tabler:circle-check" aria-hidden="true" /> From £120 · Real gameplay only</p>
+        <p class="hero-note"><Icon name="tabler:circle-check" aria-hidden="true" /> From £60 · Real gameplay only</p>
       </div>
       <aside class="tester-card">
         <p class="eyebrow">How I think about trailers</p>
@@ -86,7 +86,7 @@ function enquiry(name: string) {
     </section>
 
     <section id="work" class="section container">
-      <div class="heading-grid"><div><p class="eyebrow orange">MY TRAILERS</p><h2>Some I've<br /><em>already made.</em></h2></div><p>Three for our own games and one from my time at Merge.</p></div>
+      <div class="heading-grid"><div><p class="eyebrow orange">MY TRAILERS</p><h2>Some I've<br /><em>already made.</em></h2></div><p>Three I made for our own games, and one I recorded footage for at Merge.</p></div>
       <div class="lead">
         <TrailerPlayer src="/videos/bnb-trailer-steam.mp4" poster="/videos/bnb-trailer-steam-poster.jpg" title="Boop n Burn trailer" />
         <h3>Boop n Burn</h3>
@@ -94,12 +94,6 @@ function enquiry(name: string) {
         <p>It starts with someone getting launched into the lava, because that's the whole game. Every shot is from a real match. Music: "Voxel Revolution" by Kevin MacLeod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
       </div>
       <div class="work">
-        <article class="work-item">
-          <YouTubeEmbed videoId="rqGpUx8DaJ4" title="Smalland: Survive the Wilds launch trailer" />
-          <h3>Smalland: Survive the Wilds</h3>
-          <p class="tag">Launch trailer</p>
-          <p>I made this one while I worked at Merge Games. It's here as an example of my past work. The game and the trailer belong to Merge.</p>
-        </article>
         <article class="work-item">
           <YouTubeEmbed videoId="w3m4GHdkFXY" title="The One Bullet Job launch trailer" />
           <h3>The One Bullet Job</h3>
@@ -112,11 +106,17 @@ function enquiry(name: string) {
           <p class="tag">Teaser · 48 seconds · contains brief flashing</p>
           <p>A horror teaser for a Game Boy Color game. Every shot is recorded from the real game.</p>
         </article>
+        <article class="work-item">
+          <YouTubeEmbed videoId="rqGpUx8DaJ4" title="Smalland: Survive the Wilds launch trailer" />
+          <h3>Smalland: Survive the Wilds</h3>
+          <p class="tag">Launch trailer · footage capture</p>
+          <p>I recorded most of the footage for this one while I worked at Merge Games. I didn't edit it. The game and the trailer belong to Merge.</p>
+        </article>
       </div>
     </section>
 
     <section id="packages" class="section container pricing">
-      <div class="center"><p class="eyebrow orange">PRICES</p><h2>Pick one,<br /><em>or ask for something else.</em></h2><p>Fixed prices, agreed before I start.</p></div>
+      <div class="center"><p class="eyebrow orange">PRICES</p><h2>Pick one,<br /><em>or ask for something else.</em></h2><p>I'm just starting to make trailers for other people, so these are starter prices for my first five clients.</p></div>
       <div class="plans">
         {packages.map((pkg) => <article class="plan">
           <p class="plan-hours">{pkg.hours}</p>
