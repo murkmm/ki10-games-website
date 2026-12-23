@@ -44,7 +44,13 @@ const ctaCopy = {
     subtitle: 'If this one starts moving again, the devlog and mailing list are where you’ll hear first.',
   },
 };
-const cta = ctaCopy[game.status];
+const cta =
+  game.slug === 'boop-n-burn'
+    ? {
+        title: 'Want to know when the demo’s out?',
+        subtitle: 'Join the mailing list or our Discord and we’ll tell you as soon as you can play it.',
+      }
+    : ctaCopy[game.status];
 
 const isPixelArtGame = game.slug === 'save-file-0';
 const otherGames = games.filter((entry) => entry.slug !== game.slug);
@@ -169,6 +175,40 @@ const metadata = {
         }
       </dl>
     </section>
+
+    <!-- Boop n Burn demo -->
+    {
+      game.slug === 'boop-n-burn' && (
+        <section id="demo" class="ki10-container scroll-mt-24 pb-14" aria-labelledby="demo-heading">
+          <div class="ki10-card flex flex-col items-start justify-between gap-6 p-6 sm:p-8 lg:flex-row lg:items-center">
+            <div class="max-w-2xl">
+              <p class="game-accent-text text-xs font-extrabold uppercase tracking-widest">Coming to Steam</p>
+              <h2
+                id="demo-heading"
+                class="mt-2 font-heading text-3xl font-extrabold tracking-tight text-heading sm:text-4xl"
+              >
+                Free demo in January
+              </h2>
+              <p class="mt-3 leading-relaxed text-muted">
+                You’ll be able to play six of the seven arenas with up to 16 people online, or up to four of you on the
+                sofa. Only got one or two mates about? Bots fill the empty spots. Wishlist it on Steam or join the
+                mailing list and we’ll tell you when the date’s set.
+              </p>
+            </div>
+            <div class="flex shrink-0 flex-wrap gap-3">
+              <a href={game.steamUrl} target="_blank" rel="noopener noreferrer" class="game-accent-btn btn">
+                <Icon name="tabler:brand-steam" class="h-5 w-5" />
+                Wishlist on Steam
+              </a>
+              <a href="/contact#newsletter" class="btn-secondary">
+                <Icon name="tabler:mail" class="h-5 w-5" />
+                Get demo updates
+              </a>
+            </div>
+          </div>
+        </section>
+      )
+    }
 
     <!-- Trailer Player (native self-hosted MP4 preferred, YouTube fallback) -->
     {
