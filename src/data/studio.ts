@@ -21,7 +21,7 @@ export const studio = {
   contactEmail: 'contact@ki10games.com',
   businessEmail: 'business@ki10games.com',
   /** Web3Forms access key. Safe to be public. Leave empty to hide the enquiry forms and use email links. */
-  enquiryFormKey: '',
+  enquiryFormKey: '91334c1d-ac1d-493a-9a6b-81b0c5285f7c',
   discordUrl: 'https://discord.gg/NqtVzsmj3A',
   steamGroupUrl: 'https://steamcommunity.com/groups/Ki10Games',
   currentlyWorkingOn: {

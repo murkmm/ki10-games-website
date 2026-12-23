@@ -149,7 +149,7 @@ function enquiry(name: string) {
       <div class="faq-list">{faqs.map(([question, answer]) => <details><summary>{question}<Icon name="tabler:plus" aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
     </section>
 
-    <section class="bottom container"><div class="bottom-panel"><p class="eyebrow">KI10 GAMES / TRAILERS</p><h2>Got a game<br /><em>people should see?</em></h2><p>Tell me a bit about it and what the trailer's for, and I'll let you know how I can help.</p><div class="buttons">{!studio.enquiryFormKey && (<a class="btn primary" href={enquiry('Trailer')} data-enquire={'Trailer'}>Get a trailer quote <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>)}</div><EnquiryForm service="Trailer" options={['Not sure yet', ...packages.map((pkg) => pkg.name)]} detailLabel="What's the trailer for?" /><p class="email">Or email <a href="mailto:business@ki10games.com">business@ki10games.com</a></p></div></section>
+    <section class="bottom container"><div class="bottom-panel"><p class="eyebrow">KI10 GAMES / TRAILERS</p><h2>Got a game<br /><em>people should see?</em></h2><p>Tell me a bit about it and what the trailer's for, and I'll let you know how I can help.</p>{!studio.enquiryFormKey && (<div class="buttons"><a class="btn primary" href={enquiry('Trailer')} data-enquire={'Trailer'}>Get a trailer quote <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div>)}<EnquiryForm service="Trailer" options={['Not sure yet', ...packages.map((pkg) => pkg.name)]} detailLabel="What's the trailer for?" /><p class="email">Or email <a href="mailto:business@ki10games.com">business@ki10games.com</a></p></div></section>
   </div>
 </Layout>
 <style>

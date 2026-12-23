@@ -33,6 +33,7 @@ We collect and process personal data that you voluntarily provide to us when you
 
 - **When you contact us by email**: If you send an email to a public email address on our Website (e.g., contact@ki10games.com), we collect your email address and any other information you choose to include in your message. We process this data to respond to your inquiry and communicate with you.
 - **When you enquire about or book QA services**: We may process your contact and business billing details, project/build details, correspondence, agreed scope and invoice records to respond, fulfil the engagement and meet our legal/accounting obligations. Where a payment provider is used, that provider handles the payment details under its own applicable privacy notice. We do not ask you to send card numbers by email.
+- **When you send an enquiry form**: If you use the form on our QA Services or Trailers page, we collect your name, email address and whatever you tell us about your game. We only use it to reply to you and, if you go ahead, to do the work.
 - **When you sign up for our newsletter**: If you subscribe to our mailing list via our Mailchimp form, we collect your email address. We process this data to send you news, updates, and marketing communications about our projects.
 
 ### Data Collected Automatically (Usage Data)
@@ -59,7 +60,7 @@ We use your Personal Data for the following purposes:
 
 We do not sell your personal data. We may share your information with the following:
 
-- **Service Providers**: We use third-party services like **Mailchimp** to manage our mailing list and **GoatCounter** to count visits to our Website. If you book paid work, we may also use a payment processor (such as Stripe) or business invoicing provider to send bills and process payments. Each provider processes data as necessary for its service, under the applicable arrangements.
+- **Service Providers**: We use third-party services like **Mailchimp** to manage our mailing list, **Web3Forms** to send enquiry forms to our inbox and **GoatCounter** to count visits to our Website. If you book paid work, we may also use a payment processor (such as Stripe) or business invoicing provider to send bills and process payments. Each provider processes data as necessary for its service, under the applicable arrangements.
 - **For legal purposes**: We may disclose your data if required to do so by law or in response to a valid request by a public authority.
 
 ## Retention of Your Personal Data
