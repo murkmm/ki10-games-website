@@ -70,7 +70,7 @@ function enquiry(name: string) {
       <div class="hero-copy">
         <p class="eyebrow hero-kicker"><span class="pulse"></span> KI10 GAMES / TRAILERS</p>
         <h1>Need a trailer for your game?</h1>
-        <p class="hero-sub">I'm Mark. I make the trailers for <strong>our own games</strong>, and I recorded most of the footage in the launch trailer for <strong>Smalland: Survive the Wilds</strong> when I worked at Merge Games. If you've got a game and no trailer, I can help.</p>
+        <p class="hero-sub">I'm Mark. I make the trailers for <strong>our own games</strong>, and I recorded most of the footage in the first gameplay trailer for <strong>Smalland</strong> when I worked at Merge Games. If you've got a game and no trailer, I can help.</p>
         <div class="buttons">
           <a class="btn primary" href={enquiry('Trailer')}>Ask about a trailer <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
           <a class="btn ghost" href="#work">Watch some <Icon name="tabler:arrow-down" aria-hidden="true" /></a>
@@ -86,7 +86,7 @@ function enquiry(name: string) {
     </section>
 
     <section id="work" class="section container">
-      <div class="heading-grid"><div><p class="eyebrow orange">MY TRAILERS</p><h2>Some I've<br /><em>already made.</em></h2></div><p>Three I made for our own games, and one I recorded footage for at Merge.</p></div>
+      <div class="heading-grid"><div><p class="eyebrow orange">MY TRAILERS</p><h2>Some I've<br /><em>already made.</em></h2></div><p>The ones I made for our own games, and one I recorded footage for at Merge.</p></div>
       <div class="lead">
         <TrailerPlayer src="/videos/bnb-trailer-steam.mp4" poster="/videos/bnb-trailer-steam-poster.jpg" title="Boop n Burn trailer" />
         <h3>Boop n Burn</h3>
@@ -107,11 +107,19 @@ function enquiry(name: string) {
           <p>A horror teaser for a Game Boy Color game. Every shot is recorded from the real game.</p>
         </article>
         <article class="work-item">
-          <YouTubeEmbed videoId="rqGpUx8DaJ4" title="Smalland: Survive the Wilds launch trailer" />
-          <h3>Smalland: Survive the Wilds</h3>
-          <p class="tag">Launch trailer · footage capture</p>
+          <YouTubeEmbed videoId="DkDi-7x9i8w" title="Smalland first gameplay trailer" />
+          <h3>Smalland</h3>
+          <p class="tag">First gameplay trailer · 2021 · footage capture</p>
           <p>I recorded most of the footage for this one while I worked at Merge Games. I didn't edit it. The game and the trailer belong to Merge.</p>
         </article>
+      </div>
+      <div class="more">
+        <h3>More from The One Bullet Job</h3>
+        <p>I made a teaser and a cinematic for it too. Every shot in them came from the actual game.</p>
+        <div class="more-grid">
+          <YouTubeEmbed videoId="u0Vq2Z6-Hi8" title="The One Bullet Job trailer 2" />
+          <YouTubeEmbed videoId="j2tvUzZVYVQ" title="The One Bullet Job trailer 3" />
+        </div>
       </div>
     </section>
 
@@ -225,5 +233,8 @@ function enquiry(name: string) {
 .work-item h3,.lead h3{font-size:1.3rem;font-weight:800;margin:1.1rem 0 .4rem}
 .work-item .tag,.lead .tag{font-size:.75rem;font-weight:700;color:var(--ember-text)}
 .work-item p:not(.tag),.lead p:not(.tag){font-size:.94rem;line-height:1.75;color:var(--muted);margin-top:.4rem}
-@media(max-width:950px){.work{grid-template-columns:1fr;gap:2.4rem}}
+.more{border-top:1px solid var(--line);margin-top:3rem;padding-top:2rem}
+.more h3{font-size:1.3rem;font-weight:800}.more>p{font-size:.94rem;color:var(--muted);margin:.4rem 0 1.4rem}
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+@media(max-width:950px){.work,.more-grid{grid-template-columns:1fr;gap:2.4rem}}
 </style>
