@@ -181,7 +181,7 @@ export const games: Game[] = [
     ],
     engine: 'Godot',
     platforms: ['PC', 'Nintendo Switch', 'Xbox Series X|S'],
-    releaseLine: 'Free demo January 2027 · Steam Next Fest June 2027',
+    releaseLine: 'Free demo 21 January 2027 · Steam Next Fest June 2027',
     steamUrl: 'https://store.steampowered.com/app/2988610/',
     features: [
       {
