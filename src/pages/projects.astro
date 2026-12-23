@@ -55,6 +55,7 @@ const sections = [
         <a href="#released" class="btn-secondary text-sm">
           Out now ({released.length})
         </a>
+        <a href="#game-jams" class="btn-secondary text-sm"> Game jams (1) </a>
       </nav>
     </header>
 
@@ -80,6 +81,60 @@ const sections = [
           </section>
         ))
     }
+
+    <section id="game-jams" aria-labelledby="game-jams-title" class="border-b border-ink py-10 md:py-12">
+      <div class="mb-7">
+        <h2 id="game-jams-title" class="font-heading text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
+          Game jams
+        </h2>
+        <p class="mt-1.5 text-sm text-muted sm:text-base">Small games made in a weekend, just to try something new.</p>
+      </div>
+      <article class="ki10-card grid overflow-hidden md:grid-cols-2">
+        <video
+          class="aspect-video h-full w-full bg-black object-cover"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          poster="/videos/rush-hour-roast-poster.jpg"
+          aria-label="Rush Hour Roast gameplay. A coffee van gets air off a ramp, then serves a customer by hitting a run of arrow inputs."
+        >
+          <source src="/videos/rush-hour-roast.mp4" type="video/mp4" />
+        </video>
+        <div class="flex flex-col items-start p-6 sm:p-8">
+          <a
+            href="/press/awards/micro-jam-071-certificate.webp"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 rounded-xl border border-ink bg-subtle px-3 py-2 text-sm font-bold text-heading transition hover:border-primary"
+          >
+            <Icon name="tabler:trophy" class="h-5 w-5 flex-shrink-0 text-secondary" />
+            <span>
+              2nd place, Best Ziva Entries, Micro Jam 071
+              <span class="sr-only">(opens the certificate in a new tab)</span>
+            </span>
+          </a>
+          <h3 class="mt-4 font-heading text-2xl font-extrabold tracking-tight text-heading">Rush Hour Roast</h3>
+          <p class="mt-1 font-heading text-base font-bold text-secondary">Crazy driving, decent coffee.</p>
+          <p class="mt-3 leading-relaxed text-muted">
+            Drive a coffee van around town, park up where the crowds are and serve them before your rival does. Every
+            drink is a run of arrow inputs, and the faster you finish it the bigger the tip. You can drift, jump and ram
+            the other vans too.
+          </p>
+          <p class="mt-3 text-sm text-muted">Made in Godot for Micro Jam 071, theme Coffee, December 2026.</p>
+          <a
+            href="https://ki10games.itch.io/rush-hour-roast"
+            target="_blank"
+            rel="noopener"
+            class="btn-primary mt-6 text-sm"
+          >
+            <Icon name="tabler:player-play" class="h-4 w-4" />
+            Play free in your browser
+          </a>
+        </div>
+      </article>
+    </section>
 
     <section class="pt-10 md:pt-12">
       <div class="ki10-panel flex flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
