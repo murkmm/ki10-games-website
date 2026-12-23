@@ -1,0 +1,229 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { Icon } from 'astro-icon/components';
+import TrailerPlayer from '~/components/common/TrailerPlayer.astro';
+import YouTubeEmbed from '~/components/common/YouTubeEmbed.astro';
+
+const metadata = {
+  title: 'Indie Game Trailers from £120 | Ki10 Games',
+  description:
+    'Gameplay trailers and teasers for indie games, made by Mark McManus at Ki10 Games. Real gameplay, fixed prices and no waffle.',
+};
+
+const packages = [
+  {
+    name: 'Teaser',
+    price: '120',
+    usd: '150',
+    hours: 'Up to 30 seconds',
+    line: 'Something short to get people interested.',
+    for: 'Announcements, social posts and coming soon pages',
+    features: ['Cut from footage you send me', 'Titles, music and sound', 'Two rounds of changes'],
+  },
+  {
+    name: 'Gameplay Trailer',
+    price: '195',
+    usd: '250',
+    hours: 'Up to 60 seconds',
+    line: 'The main trailer for your store page.',
+    for: 'Steam pages, demos, Next Fest and launches',
+    features: ['An opening that works with the sound off', 'Cut from footage you send me, with titles, music and sound', 'Two rounds of changes'],
+  },
+  {
+    name: 'Trailer + Playtest',
+    price: '330',
+    usd: '420',
+    hours: 'Up to 60 seconds + 3 hours of testing',
+    line: 'I play it, record it and tell you what broke.',
+    for: 'Demos and launches that need both',
+    features: ['Everything in Gameplay Trailer', 'I record the footage myself', 'A full Indie Playtest bug report'],
+  },
+];
+
+const faqs = [
+  ['What do you need from me?', "Either clean gameplay footage or a build I can play on Windows PC or Android, plus your logo and any key art. If you've got a trailer you love, send me that too so I know what you're after."],
+  ['Can you record the footage?', "Yes. It's £60 / US$80 on top of a Teaser or Gameplay Trailer, and it's already included in Trailer + Playtest. I'll need a build that's stable enough to play."],
+  ['What about music?', "You can send me your own track, or I'll find one that's licensed for commercial use. If a track costs money or needs a credit, I'll tell you before I use it."],
+  ['What counts as a round of changes?', "You watch it and send me everything you'd like changed in one go, and I'll do it. Two rounds are included, and extra ones are £32 / US$40 an hour."],
+  ['What do I get at the end?', "A 1080p video file ready for Steam and YouTube. If you'd like a vertical version for Shorts, TikTok and Reels, that's £40 / US$50."],
+  ['Do you make cinematic or animated trailers?', "No. I make trailers from real gameplay. If you want something fully animated, you need an animator, and I'd rather tell you that than take your money."],
+  ['Will it get me more wishlists?', "I can't promise that, and I'd be wary of anyone who does. A good trailer shows people what your game is quickly, and that gives you a better chance."],
+  ['How do booking and payment work?', "Email me about your game and I'll confirm what you're getting, when you'll get it and a fixed price. Then I'll send an invoice, which is paid before I start."],
+];
+
+function enquiry(name: string) {
+  const lines = [
+    'Hi Ki10 Games,', '', 'I would like to enquire about a trailer.',
+    '', 'Game name / link:', 'Package or budget: ' + name, 'Footage or build ready (Y/N):',
+    'What the trailer is for:', 'When you need it:', 'Trailers you like:',
+    '', 'Thanks!',
+  ];
+  return 'mailto:business@ki10games.com?subject=' +
+    encodeURIComponent('Trailer enquiry: ' + name) +
+    '&body=' + encodeURIComponent(lines.join('\n'));
+}
+---
+
+<Layout metadata={metadata}>
+  <div class="tr">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow hero-kicker"><span class="pulse"></span> KI10 GAMES / TRAILERS</p>
+        <h1>Need a trailer for your game?</h1>
+        <p class="hero-sub">I'm Mark. I make the trailers for <strong>our own games</strong>, and I made the launch trailer for <strong>Smalland: Survive the Wilds</strong> when I worked at Merge Games. If you've got a game and no trailer, I can help.</p>
+        <div class="buttons">
+          <a class="btn primary" href={enquiry('Trailer')}>Ask about a trailer <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
+          <a class="btn ghost" href="#work">Watch some <Icon name="tabler:arrow-down" aria-hidden="true" /></a>
+        </div>
+        <p class="hero-note"><Icon name="tabler:circle-check" aria-hidden="true" /> From £120 · Real gameplay only</p>
+      </div>
+      <aside class="tester-card">
+        <p class="eyebrow">How I think about trailers</p>
+        <p>Steam plays trailers with the sound off, and most people decide in about three seconds whether to keep watching. So the good bit goes first and the logo goes at the end.</p>
+        <p class="personal">I found that out the hard way. The first cut of our Boop n Burn trailer opened on four seconds of our own logo.</p>
+        <a href="/devlog-14-boop-n-burn-is-on-steam">Read how I fixed it <span aria-hidden="true">→</span></a>
+      </aside>
+    </section>
+
+    <section id="work" class="section container">
+      <div class="heading-grid"><div><p class="eyebrow orange">MY TRAILERS</p><h2>Some I've<br /><em>already made.</em></h2></div><p>Three for our own games and one from my time at Merge.</p></div>
+      <div class="lead">
+        <TrailerPlayer src="/videos/bnb-trailer-steam.mp4" poster="/videos/bnb-trailer-steam-poster.jpg" title="Boop n Burn trailer" />
+        <h3>Boop n Burn</h3>
+        <p class="tag">Steam trailer · 46 seconds</p>
+        <p>It starts with someone getting launched into the lava, because that's the whole game. Every shot is from a real match. Music: "Voxel Revolution" by Kevin MacLeod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+      </div>
+      <div class="work">
+        <article class="work-item">
+          <YouTubeEmbed videoId="rqGpUx8DaJ4" title="Smalland: Survive the Wilds launch trailer" />
+          <h3>Smalland: Survive the Wilds</h3>
+          <p class="tag">Launch trailer</p>
+          <p>I made this one while I worked at Merge Games. It's here as an example of my past work. The game and the trailer belong to Merge.</p>
+        </article>
+        <article class="work-item">
+          <YouTubeEmbed videoId="w3m4GHdkFXY" title="The One Bullet Job launch trailer" />
+          <h3>The One Bullet Job</h3>
+          <p class="tag">Launch trailer</p>
+          <p>Friends told me the text in the first cut went past too fast to read, so I rebuilt it. It's shorter now and much better for it.</p>
+        </article>
+        <article class="work-item">
+          <TrailerPlayer src="/videos/sf0-teaser.mp4" poster="/videos/sf0-teaser-poster.png" title="Save File 0 teaser" youtubeUrl="https://youtu.be/nbiv6W50Lho" pixelArt />
+          <h3>Save File 0</h3>
+          <p class="tag">Teaser · 48 seconds · contains brief flashing</p>
+          <p>A horror teaser for a Game Boy Color game. Every shot is recorded from the real game.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="packages" class="section container pricing">
+      <div class="center"><p class="eyebrow orange">PRICES</p><h2>Pick one,<br /><em>or ask for something else.</em></h2><p>Fixed prices, agreed before I start.</p></div>
+      <div class="plans">
+        {packages.map((pkg) => <article class="plan">
+          <p class="plan-hours">{pkg.hours}</p>
+          <h3>{pkg.name}</h3><p class="plan-sub">{pkg.line}</p>
+          <p class="price"><span>£</span>{pkg.price}</p>
+          <p class="price-usd">or US${pkg.usd}</p>
+          <p class="for">{pkg.for}</p><div class="plan-divider"></div>
+          <p class="list-label">INCLUDED</p>
+          <ul>{pkg.features.map((item) => <li><Icon name="tabler:check" aria-hidden="true" /> {item}</li>)}</ul>
+          <a class="plan-link" href={enquiry(pkg.name)}>Enquire about {pkg.name} <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a>
+        </article>)}
+      </div>
+      <p class="pricing-fine">Prices are in pounds, or US dollars if you're outside the UK. Paid music isn't included. I'll confirm the price and any VAT before we start.</p>
+      <div class="custom"><Icon name="tabler:bug" aria-hidden="true" /><div><strong>Just need testing?</strong><p>I do that too. It's been my job for 10 years.</p></div><a href="/qa-services">See QA services <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div>
+    </section>
+
+    <section class="section container faq">
+      <div class="heading-grid"><div><p class="eyebrow orange">FAQ</p><h2>Common<br /><em>questions.</em></h2></div><p>If your question isn't here, just email me and ask.</p></div>
+      <div class="faq-list">{faqs.map(([question, answer]) => <details><summary>{question}<Icon name="tabler:plus" aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
+    </section>
+
+    <section class="bottom container"><div class="bottom-panel"><p class="eyebrow">KI10 GAMES / TRAILERS</p><h2>Got a game<br /><em>people should see?</em></h2><p>Tell me a bit about it and what the trailer's for, and I'll let you know how I can help.</p><div class="buttons"><a class="btn primary" href={enquiry('Trailer')}>Get a trailer quote <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a></div><p class="email">Or email <a href="mailto:business@ki10games.com">business@ki10games.com</a></p></div></section>
+  </div>
+</Layout>
+<style>
+.tr{--line:var(--aw-color-border);--surface:var(--aw-color-bg-card);--ink:var(--aw-color-text-heading);--muted:var(--aw-color-text-muted);--ember:var(--aw-color-primary);--ember-text:var(--aw-color-secondary);color:var(--ink);overflow-x:clip}
+:global(.dark) .tr{--line:var(--aw-color-border);--surface:var(--aw-color-bg-card);--ink:var(--aw-color-text-heading);--muted:var(--aw-color-text-muted);--ember:var(--aw-color-primary);--ember-text:var(--aw-color-secondary)}
+.tr h1,.tr h2,.tr h3,.tr h4,.tr .price{font-family:var(--aw-font-heading),sans-serif}
+.container{max-width:1200px;width:calc(100% - 3rem);margin-inline:auto}
+.eyebrow{font-size:.73rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ember-text)}
+.hero{display:grid;grid-template-columns:1.3fr .8fr;align-items:center;gap:4rem;padding-block:4.3rem 4.7rem}
+.hero h1{font-size:clamp(2.15rem,5vw,4.7rem);line-height:1.06;letter-spacing:-.04em;font-weight:800;max-width:13ch;margin:1rem 0 1.6rem}
+.hero-sub{font-size:1.08rem;line-height:1.85;color:var(--muted);max-width:55ch}
+.hero-sub strong{color:var(--ink)}
+.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:1.3rem;margin:2rem 0 1rem}
+.btn{display:inline-flex;gap:1rem;align-items:center;justify-content:center;padding:.88rem 1.25rem;font-size:.9rem;font-weight:750;border-radius:.75rem;text-decoration:none!important}
+.btn :global(svg),.text-cta :global(svg),.credentials a :global(svg),.custom a :global(svg),.plan-link :global(svg){width:17px;height:17px;flex:none}
+.primary{color:white!important;background:var(--ember)}.primary:hover{filter:brightness(.92)}.ghost{color:var(--ink)!important;text-decoration:underline!important;text-underline-offset:4px}.hero-note{font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.45rem}.hero-note :global(svg){width:16px;height:16px;color:var(--aw-color-mint)}
+.tester-card{border:1.5px solid var(--line);border-radius:1rem;background:var(--surface);padding:1.8rem}
+.tester-head{display:flex;align-items:center;gap:1rem;padding-bottom:1.3rem;border-bottom:1px solid var(--line)}
+.tester-head :global(img){width:88px;height:88px;object-fit:cover;border-radius:1rem;flex:none}
+.tester-head h2{font-size:1.4rem;font-weight:800;margin:.25rem 0}
+.tester-head p:last-child{font-size:.83rem;color:var(--muted)}
+.tester-card>p{font-size:.96rem;line-height:1.85;margin-top:1.3rem}.tester-card>.personal{color:var(--muted)}
+.tester-card>a{display:inline-block;margin-top:1.4rem;font-size:.89rem;font-weight:750;color:var(--ember-text);text-decoration:underline;text-underline-offset:4px}
+.credentials{background:#13141a;color:#f5f3ed}
+.credentials-grid{display:grid;grid-template-columns:repeat(3,1fr) 1.2fr;gap:1.6rem;align-items:center;padding-block:1.6rem}
+.credentials-grid>div{display:flex;flex-direction:column;gap:.35rem;border-right:1px solid #ffffff26}
+.credentials strong{font-size:1.13rem;font-weight:800}.credentials span{font-size:.79rem;color:#c7c9d6}
+.credentials a{font-weight:750;font-size:.85rem;color:#ff7ab2;display:inline-flex;align-items:center;gap:.4rem}
+.section{padding-block:4.5rem}.heading-grid{display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:3rem;margin-bottom:2rem}
+.section h2,.milestone h2,.booking h2,.bottom h2{font-size:clamp(2.05rem,3.8vw,3.3rem);font-weight:800;line-height:1.12;letter-spacing:-.035em;margin:.75rem 0 1rem}
+.tr em{font-style:normal;color:var(--ember-text)}
+.heading-grid>p,.heading-grid>div:last-child:not(:first-child){font-size:1rem;color:var(--muted);line-height:1.8}
+.heading-grid>div:last-child p+p{margin-top:.7rem}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.benefits article{border-top:2px solid var(--line);padding-top:1.4rem}
+.benefit-icon{color:var(--ember-text)}.benefit-icon :global(svg){width:24px;height:24px}
+.benefits h3{font-size:1.18rem;font-weight:800;margin:.95rem 0 .5rem}.benefits p{font-size:.92rem;line-height:1.75;color:var(--muted)}
+.milestone{padding-block:3.6rem;background:var(--aw-color-bg-subtle);border-block:1px solid var(--line)}
+.milestone .container{max-width:1200px}.milestone h2{margin:1rem 0}.milestone p:not(.eyebrow){line-height:1.75;color:var(--muted);max-width:700px}
+.text-cta{display:inline-flex;gap:.6rem;align-items:center;margin-top:1.2rem;font-weight:750;color:var(--ember-text);text-decoration:underline;text-underline-offset:4px}
+.center{text-align:center;max-width:730px;margin:0 auto 2.7rem}.center p:last-child{line-height:1.75;color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}.plan{position:relative;display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:1rem;padding:1.6rem;background:var(--surface);transition:transform 180ms ease,box-shadow 180ms ease,border-color 180ms ease}
+.plan:hover{border-color:var(--ember);transform:translateY(-4px);box-shadow:0 20px 40px -18px color-mix(in srgb,var(--ember) 35%,transparent)}
+.plan-hours{font-size:.75rem;color:var(--muted)}.plan h3{font-size:1.4rem;font-weight:800;margin:.8rem 0 .3rem}
+.plan-sub{font-size:.9rem;color:var(--muted);min-height:2.7rem}.price{font-size:2.9rem;font-weight:800;letter-spacing:-.04em;margin:.9rem 0}
+.price span{font-size:2rem}.price small{font-size:1rem;font-weight:700;letter-spacing:0;color:var(--muted);margin-left:.45rem}.price-usd{font-size:.82rem;color:var(--muted);margin:-.6rem 0 .9rem}.for{font-size:.87rem;color:var(--muted);line-height:1.6;min-height:3rem}
+.plan-divider{border-top:1px solid var(--line);margin:1.1rem 0}.list-label{font-size:.72rem;font-weight:750;color:var(--ember-text)}
+.plan ul{display:grid;gap:.75rem;flex:1;margin:1rem 0 1.8rem}.plan li{display:flex;align-items:flex-start;gap:.5rem;font-size:.89rem;line-height:1.5}
+.plan li :global(svg){width:16px;height:16px;flex:none;color:var(--aw-color-mint)}
+.plan-link{display:flex;justify-content:space-between;align-items:center;padding-top:1rem;border-top:1px solid var(--line);font-weight:750;font-size:.85rem;color:var(--ember-text)}
+.plan-link:hover{text-decoration:underline}.pricing-fine{font-size:.78rem;line-height:1.75;color:var(--muted);margin-top:1.4rem}
+.custom{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.3rem;display:flex;align-items:center;gap:1rem}
+.custom>:global(svg){width:24px;height:24px;color:var(--ember-text);flex:none}.custom>div{flex:1}
+.custom strong{font-weight:750}.custom p{font-size:.89rem;color:var(--muted);margin-top:.2rem}.custom a{font-size:.88rem;white-space:nowrap;font-weight:750;color:var(--ember-text);display:flex;gap:.4rem;align-items:center;text-decoration:underline}
+.sample-section{border-top:1px solid var(--line)}.sample-disclaimer{font-size:.83rem}
+.sample{border:1.5px solid var(--line);border-radius:1rem;overflow:hidden;background:var(--surface)}
+.sample-top{padding:1.4rem 1.6rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;border-bottom:1px solid var(--line)}
+.sample-top span{font-size:.7rem;font-weight:750;color:var(--ember-text)}.sample-top h3{font-size:1.3rem;font-weight:800;margin-top:.5rem}
+.sample-top>strong{display:flex;align-items:center;gap:.4rem;font-size:.8rem;white-space:nowrap;color:var(--ember-text)}.sample-top :global(svg){width:17px;height:17px}
+.sample-details{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.2rem 1.6rem;border-bottom:1px solid var(--line)}
+.sample-details div{display:grid;gap:.35rem}.sample-details small{font-size:.7rem;color:var(--muted)}.sample-details strong{font-size:.84rem}
+.sample-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding:1.5rem 1.6rem}
+.sample h4{font-size:.8rem;text-transform:uppercase;color:var(--ember-text);font-weight:800;margin:.5rem 0}.sample ol{list-style:decimal;padding-left:1.2rem}
+.sample li,.sample p{font-size:.91rem;line-height:1.8;color:var(--muted)}.sample-grid h4:not(:first-child){margin-top:1rem}
+.booking{padding-block:4.3rem;background:#13141a;color:#f4f4f8}
+.booking-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem}.booking .eyebrow{color:#ff7ab2}.booking h2{color:#f4f4f8}
+.booking h2 em{color:#ff7ab2}.booking-grid>div>p:not(.eyebrow){color:#c7c9d6;line-height:1.8;margin-bottom:1.4rem}
+.btn.light{background:#faf9f5;color:#13141a}.booking ol{list-style:none}.booking li{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid #ffffff26}
+.booking li>span{min-width:2rem;font-size:1.1rem;font-weight:800;color:#2dd4bf}.booking li p{margin-top:.3rem;font-size:.89rem;line-height:1.75;color:#c7c9d6}
+.faq-list{max-width:950px;border-top:1px solid var(--line)}.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;padding:1.2rem .2rem;cursor:pointer;font-weight:750}.faq summary::-webkit-details-marker{display:none}
+.faq summary :global(svg){width:18px;height:18px;color:var(--ember-text)}.faq details[open] summary :global(svg){transform:rotate(45deg)}
+.faq details p{font-size:.91rem;line-height:1.8;color:var(--muted);padding:0 1.2rem 1.3rem .2rem}
+.bottom{padding-bottom:4.5rem}.bottom-panel{padding:3.5rem;background:var(--aw-color-bg-subtle);border:1.5px solid var(--line);border-radius:1.25rem}
+.bottom h2{margin:.9rem 0 1.2rem}.bottom-panel>p:not(.eyebrow){max-width:650px;color:var(--muted);line-height:1.8}
+.bottom .buttons{justify-content:flex-start}.outline{color:var(--ink);text-decoration:underline!important}
+.bottom .email{font-size:.83rem}.bottom .email a{text-decoration:underline;color:var(--ember-text)}
+@media(max-width:950px){.hero{grid-template-columns:1fr;gap:2rem}.tester-card{max-width:650px}.credentials-grid{grid-template-columns:1fr 1fr}.credentials-grid>div{border:0}.heading-grid,.booking-grid{grid-template-columns:1fr;gap:1rem}.benefits,.plans{grid-template-columns:1fr}.plan{max-width:750px;width:100%;margin:auto}.plan-sub,.for{min-height:auto}}
+@media(max-width:600px){.container{width:calc(100% - 2rem)}.hero{padding-block:2.9rem}.tester-card{padding:1.3rem}.tester-head :global(img){width:70px;height:70px}.credentials-grid{gap:1rem}.credentials-grid a{grid-column:1/-1}.sample-details{grid-template-columns:1fr 1fr}.sample-grid{grid-template-columns:1fr}.sample-top{flex-direction:column;align-items:flex-start}.custom{flex-wrap:wrap}.bottom-panel{padding:2rem}.booking{padding-block:3rem}}
+.tester-card>p.eyebrow{font-size:.73rem;margin-top:0}
+.lead p a{text-decoration:underline}
+.lead{max-width:1000px;margin:0 auto 3.5rem}
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.work-item h3,.lead h3{font-size:1.3rem;font-weight:800;margin:1.1rem 0 .4rem}
+.work-item .tag,.lead .tag{font-size:.75rem;font-weight:700;color:var(--ember-text)}
+.work-item p:not(.tag),.lead p:not(.tag){font-size:.94rem;line-height:1.75;color:var(--muted);margin-top:.4rem}
+@media(max-width:950px){.work{grid-template-columns:1fr;gap:2.4rem}}
+</style>

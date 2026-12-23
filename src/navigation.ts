@@ -21,6 +21,10 @@ export const headerData = {
       href: getPermalink('/qa-services'),
     },
     {
+      text: 'Trailers',
+      href: getPermalink('/trailers'),
+    },
+    {
       text: 'About',
       href: getPermalink('/about'),
     },
@@ -55,6 +59,7 @@ export const footerData = {
         { text: 'Team', href: getPermalink('/team') },
         { text: 'Devlog', href: getBlogPermalink() },
         { text: 'QA Services', href: getPermalink('/qa-services') },
+        { text: 'Trailers', href: getPermalink('/trailers') },
         { text: 'Press kit', href: getPermalink('/press') },
         { text: 'Press coverage', href: getPermalink('/press-coverage') },
         { text: 'Contact', href: getPermalink('/contact') },
